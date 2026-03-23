@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aissaoui Skills | أكاديمية المراوغة</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pitch-green: #064e3b;
+            --neon-green: #22c55e;
+            --gold: #f59e0b;
+            --dark-blue: #020617;
+            --text: #f8fafc;
+            --facebook: #1877F2;
+            --instagram: #E1306C;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--dark-blue); 
+            color: var(--text);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.1) 0%, transparent 80%);
+        }
+
+        /* --- أنيميشن كرات القدم في الخلفية --- */
+        .bg-ball {
+            position: fixed; font-size: 2rem; color: rgba(255,255,255,0.05); z-index: -1;
+            animation: moveBall 20s linear infinite;
+        }
+        @keyframes moveBall {
+            0% { transform: translate(-10vw, -10vh) rotate(0deg); }
+            100% { transform: translate(110vw, 110vh) rotate(360deg); }
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0; text-align: center; border-bottom: 3px solid var(--neon-green);
+            background: rgba(2, 6, 23, 0.9); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 2rem; font-weight: 900; color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+
+        /* --- Hero & Anime Profile --- */
+        .hero { padding: 50px 0; text-align: center; }
+        .profile-wrapper { position: relative; width: 180px; height: 180px; margin: 0 auto 20px; }
+        .profile-img {
+            width: 100%; height: 100%; border-radius: 50%;
+            border: 5px solid var(--neon-green); object-fit: cover;
+            animation: animePulse 3s ease-in-out infinite;
+            box-shadow: 0 0 30px var(--neon-green);
+        }
+        @keyframes animePulse {
+            0%, 100% { transform: scale(1); border-color: var(--neon-green); }
+            50% { transform: scale(1.1); border-color: var(--gold); }
+        }
+
+        /* --- كلمات تحفيزية --- */
+        .quote-box {
+            background: rgba(34, 197, 94, 0.15); padding: 20px;
+            border-radius: 15px; margin: 20px 0; border-right: 6px solid var(--gold);
+            font-style: italic; font-weight: 700; animation: slideIn 1s ease;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* --- أزرار التواصل --- */
+        .social-links { display: flex; gap: 15px; justify-content: center; margin-bottom: 40px; }
+        .social-btn {
+            padding: 12px 25px; border-radius: 30px; color: white; text-decoration: none;
+            font-weight: bold; display: flex; align-items: center; gap: 10px; transition: 0.4s;
+        }
+        .fb { background: var(--facebook); }
+        .ig { background: var(--instagram); }
+        .social-btn:hover { transform: scale(1.1) rotate(3deg); box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
+
+        /* --- شبكة فيديوهات المراوغة --- */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px; margin-top: 30px;
+        }
+        .video-card {
+            background: #1e293b; border-radius: 20px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1); transition: 0.3s;
+        }
+        .video-card:hover { border-color: var(--neon-green); transform: translateY(-5px); }
+        .video-frame { width: 100%; height: 200px; border: none; }
+        .video-info { padding: 15px; }
+        .video-info h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.2rem; }
+
+        /* زر واتساب العائم */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366;
+            width: 65px; height: 65px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; color: white; text-decoration: none; z-index: 9999;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        #bg-music { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="goal.mp3" type="audio/mp3">
+    </audio>
+
+    <i class="fas fa-futbol bg-ball" style="top:10%; left:5%; animation-duration: 15s;"></i>
+    <i class="fas fa-futbol bg-ball" style="top:50%; left:80%; animation-duration: 25s;"></i>
+    <i class="fas fa-futbol bg-ball" style="top:80%; left:20%; animation-duration: 18s;"></i>
+
+    <header>
+        <div class="logo"><i class="fas fa-futbol"></i> AMO SKILLS</div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="profile-wrapper">
+                <img src="https://i.ibb.co/R47ndYfd/Toto.webp" alt="عيساوي محمد" class="profile-img">
+            </div>
+            <h1>مرحباً بك في عالم <span>المهارة</span></h1>
+            <p>مع الكابتن عيساوي محمد: تعلم أسرار المراوغة من الصفر إلى الاحتراف.</p>
+
+            <div class="quote-box" id="quote">
+                "المراوغة هي الفن الذي يجعل المستحيل ممكناً فوق أرضية الملعب."
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/luux.ai.kx" class="social-btn fb" target="_blank"><i class="fab fa-facebook"></i> فيسبوك</a>
+                <a href="https://instagram.com/ai._.moha" class="social-btn ig" target="_blank"><i class="fab fa-instagram"></i> إنستقرام</a>
+            </div>
+        </section>
+
+        <h2 style="text-align: center; border-right: 4px solid var(--neon-green); padding-right: 15px;">🚀 مكتبة المهارات (تعلم الأن)</h2>
+        <div class="skills-grid" id="videoGrid">
+            </div>
+    </div>
+
+    <a href="https://wa.me/213698988437" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- 1. قائمة الفيديوهات (أضف الـ 300 فيديو هنا بسهولة) ---
+        const dribblingSkills = [
+            {
+                title: "The Art of Dribbling 2026 ᴴᴰ",
+                desc: "شرح خطوة بخطوة لكيفية تنفيذ الـ Elastico.",
+                embedCode: "https://www.youtube.com/watch?v=ycPV2EvSbjM&pp=ygUg2YXYsdin2YjYutin2Kog2YPYsdipINin2YTZgtiv2YU%3D" // ضع الـ ID الخاص بالفيديو هنا
+            },
+            {
+                title: "The Art of 1v1’s",
+                desc: "تعلم كيف تكسر توازن المدافع بلمسة واحدة.",
+                embedCode: "https://youtu.be/tfv9ibAL_bk"
+            },{
+                title: "EVERY 1v1 SKILL MOVE From Beginner to Advanced",
+                desc: "تعلم كيف تكسر توازن المدافع بلمسة واحدة.",
+                embedCode: "https://www.youtube.com/watch?v=YjoV7UH_0ZM"
+            },{
+                title: "Learn to be UNSTOPPABLE in 1v1s with DOKU as your teacher",
+                desc: "تعلم كيف تكسر توازن المدافع بلمسة واحدة.",
+                embedCode: "https://youtu.be/USEy6KXQR8Y"
+            },
+            // يمكنك إضافة مئات الأسطر هنا بنفس التنسيق
+        ];
+
+        // --- 2. بناء شبكة الفيديوهات تلقائياً ---
+        const grid = document.getElementById('videoGrid');
+        dribblingSkills.forEach(skill => {
+            grid.innerHTML += `
+                <div class="video-card">
+                    <iframe class="video-frame" src="${skill.embedCode}" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <h3>${skill.title}</h3>
+                        <p>${skill.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // --- 3. نظام الموسيقى والتحفيز ---
+        const quotes = [
+            "المراوغة ليست مجرد حركات، بل هي ذكاء وتوقيت.",
+            "الكرة لا تخون من يتدرب بجد.",
+            "كن كالبرق في الملعب، لا يراك الخصم إلا وأنت تسجل.",
+            "المهارة تبدأ من العقل وتنتهي في القدم."
+        ];
+
+        setInterval(() => {
+            const qBox = document.getElementById('quote');
+            qBox.style.opacity = 0;
+            setTimeout(() => {
+                qBox.innerText = quotes[Math.floor(Math.random() * quotes.length)];
+                qBox.style.opacity = 1;
+            }, 500);
+        }, 6000);
+
+        // تشغيل الموسيقى عند أول ضغطة للمستخدم (بسبب سياسة المتصفحات)
+        document.body.addEventListener('click', () => {
+            const music = document.getElementById('bg-music');
+            music.play();
+        }, { once: true });
+    </script>
+</body>
+</html>
